@@ -16,9 +16,9 @@
     1. [`accordion.panels`](#accordionpanels)
 1. [Events](#events)
   1. [`events.all()`](#events-all)
-  1. [`events.delegate()`](#delegate)
-  1. [`events.keymap()`](#keymap)
-  1. [`events.targetAdapter()`](#targetAdapter)
+  1. [`events.delegate()`](#events-delegate)
+  1. [`events.keymap()`](#events-keymap)
+  1. [`events.targetAdapter()`](#events-targetAdapter)
 1. [Utilities](#utilities)
   1. [`getAncestor()`](#get-ancestor)
   1. [`uid()`](#uid)
@@ -73,30 +73,64 @@ This [HTML custom element][custom elements] implements the [accordion][ARIA acco
 
 * 🚨 **If you nest `<aria-accordion>` elements, all bets are off because the selectors used to determine which tabs are "owned" by each accordion will include the tabs of descendants.**
 
-The DOM elements have the following prototype methods and properties:
+The DOM elements have the following prototype methods and properties, given an `accordion` element, e.g.
 
-### `Accordion.prototype.selectTab(tab)`
+```js
+var accordion = document.querySelector('aria-accordion');
+```
+
+### `accordion.selectTab(tab)`
 Selects a [tab] element by reference.
 
-### `Accordion.prototype.selectTabByIndex(index)`
+### `accordion.selectTabByIndex(index)`
 Selects a [tab] by its (zero-based) index in the list of existing tabs.
 
-### `Accordion.prototype.selectTabByPanelId(id)`
+### `accordion.selectTabByPanelId(id)`
 Selects a [tab] according to the id of the panel that it controls, according to the `aria-controls` attribute.
 
-### `Accordion.prototype.tabs`
+### `accordion.tabs`
 Get an Array of the [tab] elements in this accordion.
 
 ### `Accordion.prototype.panels`
 Get an Array of the "panel" elements in this accordion, which may or may not have the [tabpanel] role.
 
 # Events
+The `ariaTools.events` namespace contains event helper functions used by the role and element implementations.
 
 ## `ariaTools.events.all(...callbacks)` <a name="events-all"></a>
+Returns a function that calls all of the provided callback functions, and short-circuits if any of them return `false`. This is used to create singular event handlers for each event type that can handle multiple delegations:
 
-## `ariaTools.events.delegate(selector, callback)` <a name="delegate"></a>
+```js
+var events = require('aria-tools').events;
+var clickButton = events.delegate('button', click);
+var clickLink = events.delegate('a:link', click);
+document.body.addEventListener('click', events.all(clickButton, clickLink));
+```
+
+## `ariaTools.events.delegate(selector, callback)` <a name="events-delegate"></a>
+Returns an event handler function that only calls the `callback` function if the event target [matches][Element.matches] the given CSS `selector`.
+
+```js
+var events = require('aria-tools').events;
+var click = events.delegate('button', function(event) {
+  // event.target.matches('button') === true
+});
+document.body.addEventListener('click', click);
+```
 
 ## `ariaTools.events.keymap(map)` <a name="keymap"></a>
+Returns an event handler function that calls all callbacks for which the event's [key][KeyboardEvent.key] and [modifiers][KeyboardEvent.getModifierState] match keys in the map:
+
+```js
+var events = require('aria-tools').events;
+var onkeydown = events.keymap({
+  'ArrowUp': function(e) { console.log('arrow up'); },
+  'PageUp':  function(e) { console.log('page up'); }
+});
+document.body.addEventListener('keydown', onkeydown);
+```
+
+The `Alt`, `Control`, `Meta`, and `Shift` [modifiers][KeyboardEvent.getModifierState] are supported as prefixes in the key name, e.g. `Alt+ArrowRight`, `Control+PageDown`, `Shift+ArrowRight`.
 
 ## `ariaTools.events.targetAdapter(callback)`
 
@@ -115,3 +149,6 @@ Get an Array of the "panel" elements in this accordion, which may or may not hav
 [tab]: https://www.w3.org/TR/wai-aria/roles#tab
 [tablist]: https://www.w3.org/TR/wai-aria/roles#tablist
 [tabpanel]: https://www.w3.org/TR/wai-aria/roles#tabpanel
+[Element.matches]: https://developer.mozilla.org/en-US/docs/Web/API/Element/matches
+[KeyboardEvent.key]: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key
+[KeyboardEvent.getModifierState]: https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/getModifierState
