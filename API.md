@@ -118,7 +118,7 @@ var click = events.delegate('button', function(event) {
 document.body.addEventListener('click', click);
 ```
 
-## `ariaTools.events.keymap(map)` <a name="keymap"></a>
+## `ariaTools.events.keymap(map)` <a name="events-keymap"></a>
 Returns an event handler function that calls all callbacks for which the event's [key][KeyboardEvent.key] and [modifiers][KeyboardEvent.getModifierState] match keys in the map:
 
 ```js
@@ -130,16 +130,17 @@ var onkeydown = events.keymap({
 document.body.addEventListener('keydown', onkeydown);
 ```
 
-The `Alt`, `Control`, `Meta`, and `Shift` [modifiers][KeyboardEvent.getModifierState] are supported as prefixes in the key name, e.g. `Alt+ArrowRight`, `Control+PageDown`, `Shift+ArrowRight`.
+The `Alt`, `Control`, `Meta`, and `Shift` [modifiers][KeyboardEvent.getModifierState] are supported as prefixes in the key name followed by `+`, e.g. `Alt+ArrowRight`, `Control+PageDown`, `Shift+ArrowRight`. To match multiple modifiers, specify the modifiers in alphabetical order, e.g. `Alt+Control+PageDown`.
 
 ## `ariaTools.events.targetAdapter(callback)`
 
 # Utilities
 
-## `ariaTools.getAncestor()`
+## `ariaTools.getAncestor(element, selector)` <a name="get-ancestor"></a>
+Returns the first ancestor (parent, grandparent, etc.) of `element` that matches the given CSS `selector`. This is used to determine the role-specific ancestor for elements with a child role, such as the [tablist] containing a given [tab].
 
-## `ariaTools.uid(prefix='aria-')`
-
+## `ariaTools.uid(prefix='aria-')` <a name="uid"></a>
+Returns a guaranteed unique id with an optional prefix. The id is based on the current millisecond time `Date.now()` and an incrementing index, encoded as a string in base 36.
 
 [ARIA]: https://www.w3.org/TR/wai-aria/
 [ARIA roles]: https://www.w3.org/TR/wai-aria/roles
