@@ -2,18 +2,18 @@
 
 1. [Roles](#roles)
   1. [`roles.tab`](#tab)
-    1. [`roles.tab.setup()`](#ariatoolsrolestabsetupelement)
-    1. [`roles.tab.teardown()`](#ariatoolsrolestabteardownelement)
+    1. [`roles.tab.setup()`](#tab-setup)
+    1. [`roles.tab.teardown()`](#tab-teardown)
   1. [`roles.tablist`](#tablist)
-    1. [`roles.tablist.setup()`](#ariatoolsrolestablistsetupelement)
-    1. [`roles.tablist.teardown()`](#ariatoolsrolestablistteardownelement)
+    1. [`roles.tablist.setup()`](#tablist-setup)
+    1. [`roles.tablist.teardown()`](#tablist-teardown)
 1. [Custom Elements](#custom-elements)
   1. [`<aria-accordion>`](#aria-accordion)
-    1. [`accordion.selectTab()`](#accordionselecttabtab)
-    1. [`accordion.selectTabByIndex()`](#accordionselecttabbyindexindex)
-    1. [`accordion.selectTabByPanelId()`](#accordionselecttabbypanelidid)
-    1. [`accordion.tabs`](#accordiontabs)
-    1. [`accordion.panels`](#accordionpanels)
+    1. [`accordion.selectTab()`](#accordion-selectTab)
+    1. [`accordion.selectTabByIndex()`](#accordion-selectTabByIndex)
+    1. [`accordion.selectTabByPanelId()`](#accordion-selectTabByPanelId)
+    1. [`accordion.tabs`](#accordion-tabs)
+    1. [`accordion.panels`](#accordion-panels)
 1. [Events](#events)
   1. [`events.all()`](#events-all)
   1. [`events.delegate()`](#events-delegate)
@@ -32,7 +32,7 @@ The `ariaTools.roles` namespace is an object with a key for each of the implemen
 
 The `ariaTools.roles.tab` namespace is the home of all things related to the [ARIA `tab` role][tab]:
 
-### `ariaTools.roles.tab.setup(element)`
+### <a name="tab-setup"></a>`ariaTools.roles.tab.setup(element)`
 Initializes a [tab] element:
 
 1. Sets the `role="tab"` attribute.
@@ -49,7 +49,7 @@ Initializes a [tab] element:
 
 The `ariaTools.roles.tablist` namespace is the home of all things related to the [ARIA `tablist` role][tablist]:
 
-### `ariaTools.roles.tablist.setup(element)`
+### <a name="tablist-setup"></a>`ariaTools.roles.tablist.setup(element)`
 Set up a [tablist] element:
 
 1. Sets a `role="tablist"` attribute.
@@ -61,7 +61,7 @@ Set up a [tablist] element:
     1. If a selected tab exists, de-select the others.
     1. Otherwise, select the first tab.
 
-### `ariaTools.roles.tablist.teardown(element)`
+### <a name="tablist-teardown"></a>`ariaTools.roles.tablist.teardown(element)`
 Removes event listeners added by [ariaTools.roles.tablist.setup()](#ariatoolsrolestablistsetupelement).
 
 # Custom Elements
@@ -79,19 +79,19 @@ The DOM elements have the following prototype methods and properties, given an `
 var accordion = document.querySelector('aria-accordion');
 ```
 
-### `accordion.selectTab(tab)`
+### <a name="accordion-selectTab"></a>`accordion.selectTab(tab)`
 Selects a [tab] element by reference.
 
-### `accordion.selectTabByIndex(index)`
+### <a name="accordion-selectTabByIndex"></a>`accordion.selectTabByIndex(index)`
 Selects a [tab] by its (zero-based) index in the list of existing tabs.
 
-### `accordion.selectTabByPanelId(id)`
+### <a name="accordion-selectTabByPanelId"></a>`accordion.selectTabByPanelId(id)`
 Selects a [tab] according to the id of the panel that it controls, according to the `aria-controls` attribute.
 
-### `accordion.tabs`
+### <a name="accordion-tabs"></a>`accordion.tabs`
 Get an Array of the [tab] elements in this accordion.
 
-### `accordion.panels`
+### <a name="accordion-panels"></a>`accordion.panels`
 Get an Array of the "panel" elements in this accordion, which may or may not have the [tabpanel] role.
 
 # Events
@@ -135,6 +135,7 @@ The `Alt`, `Control`, `Meta`, and `Shift` [modifiers][KeyboardEvent.getModifierS
 ## <a name="events-targetAdapter"></a> `ariaTools.events.targetAdapter(callback)`
 
 # Utilities
+These are functions that didn't deserve their own namespaces. 😢 
 
 ## <a name="get-ancestor"></a> `ariaTools.getAncestor(element, selector)`
 Returns the first ancestor (parent, grandparent, etc.) of `element` that matches the given CSS `selector`. This is used to determine the role-specific ancestor for elements with a child role, such as the [tablist] containing a given [tab].
