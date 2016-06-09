@@ -134,6 +134,8 @@ var click = events.delegate('button', function(event) {
 document.body.addEventListener('click', click);
 ```
 
+📓 Delegated callbacks will always have the same `this`. You can access the element that dispatched the event with `event.target`.
+
 ## <a name="events-keymap"></a> `ariaTools.events.keymap(map)`
 Returns an event handler function that calls all callbacks for which the event's [key][KeyboardEvent.key] and [modifiers][KeyboardEvent.getModifierState] match keys in the map:
 
@@ -149,6 +151,7 @@ document.body.addEventListener('keydown', onkeydown);
 The `Alt`, `Control`, `Meta`, and `Shift` [modifiers][KeyboardEvent.getModifierState] are supported as prefixes in the key name followed by `+`, e.g. `Alt+ArrowRight`, `Control+PageDown`, `Shift+ArrowRight`. To match multiple modifiers, specify the modifiers in alphabetical order, e.g. `Alt+Control+PageDown`.
 
 ## <a name="events-targetAdapter"></a> `ariaTools.events.targetAdapter(callback)`
+This is a shorthand that returns a function which calls the `callback` function with the first argument's (presumably an Event) `target`. This is used to wrap functions like [tablist.selectTab()](#tablist-selectTab), which take an Element as their first argument, so that they can be passed as event listeners.
 
 # Utilities
 These are functions that didn't deserve their own namespaces. 😢 
