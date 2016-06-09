@@ -91,13 +91,13 @@ Selects a [tab] according to the id of the panel that it controls, according to 
 ### `accordion.tabs`
 Get an Array of the [tab] elements in this accordion.
 
-### `Accordion.prototype.panels`
+### `accordion.panels`
 Get an Array of the "panel" elements in this accordion, which may or may not have the [tabpanel] role.
 
 # Events
 The `ariaTools.events` namespace contains event helper functions used by the role and element implementations.
 
-## `ariaTools.events.all(...callbacks)` <a name="events-all"></a>
+## <a name="events-all"></a> `ariaTools.events.all(...callbacks)`
 Returns a function that calls all of the provided callback functions, and short-circuits if any of them return `false`. This is used to create singular event handlers for each event type that can handle multiple delegations:
 
 ```js
@@ -107,7 +107,7 @@ var clickLink = events.delegate('a:link', click);
 document.body.addEventListener('click', events.all(clickButton, clickLink));
 ```
 
-## `ariaTools.events.delegate(selector, callback)` <a name="events-delegate"></a>
+## <a name="events-delegate"></a> `ariaTools.events.delegate(selector, callback)`
 Returns an event handler function that only calls the `callback` function if the event target [matches][Element.matches] the given CSS `selector`.
 
 ```js
@@ -118,7 +118,7 @@ var click = events.delegate('button', function(event) {
 document.body.addEventListener('click', click);
 ```
 
-## `ariaTools.events.keymap(map)` <a name="events-keymap"></a>
+## <a name="events-keymap"></a> `ariaTools.events.keymap(map)`
 Returns an event handler function that calls all callbacks for which the event's [key][KeyboardEvent.key] and [modifiers][KeyboardEvent.getModifierState] match keys in the map:
 
 ```js
@@ -132,14 +132,14 @@ document.body.addEventListener('keydown', onkeydown);
 
 The `Alt`, `Control`, `Meta`, and `Shift` [modifiers][KeyboardEvent.getModifierState] are supported as prefixes in the key name followed by `+`, e.g. `Alt+ArrowRight`, `Control+PageDown`, `Shift+ArrowRight`. To match multiple modifiers, specify the modifiers in alphabetical order, e.g. `Alt+Control+PageDown`.
 
-## `ariaTools.events.targetAdapter(callback)`
+## <a name="events-targetAdapter"></a> `ariaTools.events.targetAdapter(callback)`
 
 # Utilities
 
-## `ariaTools.getAncestor(element, selector)` <a name="get-ancestor"></a>
+## <a name="get-ancestor"></a> `ariaTools.getAncestor(element, selector)`
 Returns the first ancestor (parent, grandparent, etc.) of `element` that matches the given CSS `selector`. This is used to determine the role-specific ancestor for elements with a child role, such as the [tablist] containing a given [tab].
 
-## `ariaTools.uid(prefix='aria-')` <a name="uid"></a>
+## <a name="uid"></a> `ariaTools.uid(prefix='aria-')`
 Returns a guaranteed unique id with an optional prefix. The id is based on the current millisecond time `Date.now()` and an incrementing index, encoded as a string in base 36.
 
 [ARIA]: https://www.w3.org/TR/wai-aria/
