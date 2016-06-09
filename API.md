@@ -33,8 +33,16 @@ The `ariaTools.roles` namespace is an object with a key for each of the implemen
 The `ariaTools.roles.tab` namespace is the home of all things related to the [ARIA `tab` role][tab]:
 
 ### <a name="tab-setup"></a>`ariaTools.roles.tab.setup(element)`
-Initializes a [tab] element:
+Initializes a [tab] element.
 
+```js
+// e.g. to setup all tab roles in a document
+[].forEach.call(document.querySelectorAll('[role=tab]'), function(tab) {
+  ariaTools.roles.tab.setup(tab);
+});
+```
+
+This:
 1. Sets the `role="tab"` attribute.
 1. Determines the tab's _target_ (usually, but not necessarily, a [tabpanel]), according to the element id declared in its `aria-controls` attribute.
   * 🚨 **If the tab does not have an `aria-controls` attribute, or no element exists with that id, an error will be thrown.**
@@ -50,8 +58,16 @@ Initializes a [tab] element:
 The `ariaTools.roles.tablist` namespace is the home of all things related to the [ARIA `tablist` role][tablist]:
 
 ### <a name="tablist-setup"></a>`ariaTools.roles.tablist.setup(element)`
-Set up a [tablist] element:
+Set up a [tablist] element.
 
+```js
+// e.g. to setup all tab roles in a document
+[].forEach.call(document.querySelectorAll('[role=tablist]'), function(tab) {
+  ariaTools.roles.tablist.setup(tab);
+});
+```
+
+This:
 1. Sets a `role="tablist"` attribute.
 1. Adds keyboard and mouse event listeners that select [tabs](#tab) and change focus, according to the rules laid out in the [ARIA Authoring Practices Guide]'s [accordion widget][ARIA accordion] definition.
 1. Initializes the expanded tab(s), depending on the value of `aria-multiselectable`:
