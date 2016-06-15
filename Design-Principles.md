@@ -4,7 +4,7 @@ The goal of this project is to provide a low-level, vanilla JavaScript implement
 1. The API is **stateless**. State is derived from and implemented entirely with [ARIA roles], [states, and properties]. In other words, ARIA attributes are the only "hooks" necessary to enable accessible interactions.
 1. The API encourages **progressive enhancement** by adding unspecified [roles][ARIA roles], [states, and properties] as needed.
 1. **Event listeners are [delegated][event delegation]** to [ARIA roles], [states, and properties] with CSS attribute selectors, rather than element names or classes. Users are encouraged to style progressively enhanced elements using the same selectors.
-1. **Keyboard events are canceled** by delegated listeners (and their propagation stopped) to prevent unexpected content interactions, such as scrolling, and enable nested components.
+1. **Most events are canceled** and their propagation is stopped, both to prevent unexpected content interactions (such as scrolling) and to enable nested components.
 
 [ARIA roles]: https://www.w3.org/TR/wai-aria/roles
 [states, and properties]: https://www.w3.org/TR/wai-aria/states_and_properties
