@@ -14,34 +14,34 @@ There are certain [ARIA roles][roles] that have explicitly defined behaviors bas
 [WAI-ARIA 1.0 Authoring Practices] describes the expected behavior of certain "widgets", which are collections of specific [ARIA roles][roles], relationships, and (often keyboard-driven) behaviors:
 
 * [Accordion][accordion] = [`[role=tablist]`][tablist] + [`[aria-multiselectable=true]`][aria-multiselectable]
-* [Alert](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#alert)
-* [Auto complete](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#autocomplete)
-* [Button](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#button) = [`[role=button]`][button] + [`[aria-pressed]`][aria-pressed]
-* [Check box](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#checkbox) = [`[role=checkbox]`][checkbox] (implicit?) + [`[aria-checked]`][aria-checked]
-* [Combo box](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#combobox) = [`[role=combobox]`][combobox]
-* [Date picker](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#datepicker) = a table (or other element with descendants having [`[role=row]`][row]) and very specifically defined interactions
-* [Modal dialog](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#dialog_modal)
-* [Non-modal dialog](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#dialog_nonmodal)
-* [Tooltip dialog](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#dialog_tooltip)
-* [Drag and drop](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#draganddrop)
-* [(Data) Grid](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#grid)
-* [Listbox](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#Listbox)
-* [Menu](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#menu) and [menu button](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#menubutton)
-* [Popup menu](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#popupmenu)
-* [Popup help](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#popuphelp)
-* [Radio button](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#radiobutton)
-* [Rich text editor](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#richtext)
-* [Site navigator](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#Site_Navigator_General) in [tree](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#Site_Navigator_Tree) and [tabbed](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#Site_Navigator_Tabbed_Style) styles
-* [Slider](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#slider) and [multi-thumb slider](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#slidertwothumb)
-* [Spin button](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#spinbutton)
-* [Tab panel](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#tabpanel)
-* [Toolbar](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#toolbar)
-* [Tooltip](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#tooltip)
-* [Tree grid](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#treegrid) and [tree view](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#TreeView)
-* [Window splitter](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#windowsplitter)
-* [Wizard](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#wizard)
+* [Alert](https://www.w3.org/TR/wai-aria-practices/#alert)
+* [Auto complete](https://www.w3.org/TR/wai-aria-practices/#autocomplete)
+* [Button](https://www.w3.org/TR/wai-aria-practices/#button) = [`[role=button]`][button] + [`[aria-pressed]`][aria-pressed]
+* [Check box](https://www.w3.org/TR/wai-aria-practices/#checkbox) = [`[role=checkbox]`][checkbox] (implicit?) + [`[aria-checked]`][aria-checked]
+* [Combo box](https://www.w3.org/TR/wai-aria-practices/#combobox) = [`[role=combobox]`][combobox]
+* [Date picker](https://www.w3.org/TR/wai-aria-practices/#datepicker) = a table (or other element with descendants having [`[role=row]`][row]) and very specifically defined interactions
+* [Modal dialog](https://www.w3.org/TR/wai-aria-practices/#dialog_modal)
+* [Non-modal dialog](https://www.w3.org/TR/wai-aria-practices/#dialog_nonmodal)
+* [Tooltip dialog](https://www.w3.org/TR/wai-aria-practices/#dialog_tooltip)
+* [Drag and drop](https://www.w3.org/TR/wai-aria-practices/#draganddrop)
+* [(Data) Grid](https://www.w3.org/TR/wai-aria-practices/#grid)
+* [Listbox](https://www.w3.org/TR/wai-aria-practices/#Listbox)
+* [Menu](https://www.w3.org/TR/wai-aria-practices/#menu) and [menu button](https://www.w3.org/TR/wai-aria-practices/#menubutton)
+* [Popup menu](https://www.w3.org/TR/wai-aria-practices/#popupmenu)
+* [Popup help](https://www.w3.org/TR/wai-aria-practices/#popuphelp)
+* [Radio button](https://www.w3.org/TR/wai-aria-practices/#radiobutton)
+* [Rich text editor](https://www.w3.org/TR/wai-aria-practices/#richtext)
+* [Site navigator](https://www.w3.org/TR/wai-aria-practices/#Site_Navigator_General) in [tree](https://www.w3.org/TR/wai-aria-practices/#Site_Navigator_Tree) and [tabbed](https://www.w3.org/TR/wai-aria-practices/#Site_Navigator_Tabbed_Style) styles
+* [Slider](https://www.w3.org/TR/wai-aria-practices/#slider) and [multi-thumb slider](https://www.w3.org/TR/wai-aria-practices/#slidertwothumb)
+* [Spin button](https://www.w3.org/TR/wai-aria-practices/#spinbutton)
+* [Tab panel](https://www.w3.org/TR/wai-aria-practices/#tabpanel)
+* [Toolbar](https://www.w3.org/TR/wai-aria-practices/#toolbar)
+* [Tooltip](https://www.w3.org/TR/wai-aria-practices/#tooltip)
+* [Tree grid](https://www.w3.org/TR/wai-aria-practices/#treegrid) and [tree view](https://www.w3.org/TR/wai-aria-practices/#TreeView)
+* [Window splitter](https://www.w3.org/TR/wai-aria-practices/#windowsplitter)
+* [Wizard](https://www.w3.org/TR/wai-aria-practices/#wizard)
 
-The authoring practices document explicitly [states](https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#reuse_comp_lib) that:
+The authoring practices document explicitly [states](https://www.w3.org/TR/wai-aria-practices/#reuse_comp_lib) that:
 
 > Rich internet applications are complex to author. To save time, it is often faster to use existing widget libraries that implement WAI-ARIA and that have already gone through:
 > 
@@ -52,9 +52,9 @@ The authoring practices document explicitly [states](https://www.w3.org/TR/2013/
 >
 > Some publicly available UI component libraries have already implemented WAI-ARIA. Authors can reuse such libraries to start developing accessible rich internet applications.
 
-However, there don't appear to be many (if _any_) "widget libraries" that do all of the above.
+However, there don't appear to be many (if _any_) "widget libraries" that do all of the above. Of course, the [authoring practices](https://www.w3.org/TR/wai-aria-practices/) haven't been touched since 2013, either.
 
-[WAI-ARIA 1.0 Authoring Practices]: https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/
+[WAI-ARIA 1.0 Authoring Practices]: https://www.w3.org/TR/wai-aria-practices/
 [roles]: https://www.w3.org/TR/wai-aria/roles
 [button]: https://www.w3.org/TR/wai-aria/roles#button
 [checkbox]: https://www.w3.org/TR/wai-aria/roles#checkbox
@@ -65,11 +65,11 @@ However, there don't appear to be many (if _any_) "widget libraries" that do all
 [aria-pressed]: https://www.w3.org/TR/wai-aria/states_and_properties#aria-pressed
 [aria-selected]: https://www.w3.org/TR/wai-aria/states_and_properties#aria-selected
 [aria-sort]: https://www.w3.org/TR/wai-aria/states_and_properties#aria-sort
-[accordion]: https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#accordion
+[accordion]: https://www.w3.org/TR/wai-aria-practices/#accordion
 [tab]: https://www.w3.org/TR/wai-aria/roles#tab
 [tablist]: https://www.w3.org/TR/wai-aria/roles#tablist
 [tabpanel]: https://www.w3.org/TR/wai-aria/roles#tabpanel
-[toolbar]: https://www.w3.org/TR/2013/WD-wai-aria-practices-20130307/#toolbar
+[toolbar]: https://www.w3.org/TR/wai-aria-practices/#toolbar
 [alert]: https://www.w3.org/TR/2011/CR-wai-aria-20110118/roles#alert
 [alertdialog]: https://www.w3.org/TR/2011/CR-wai-aria-20110118/roles#alertdialog
 [combobox]: https://www.w3.org/TR/wai-aria/roles#combobox
